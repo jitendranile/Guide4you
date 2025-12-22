@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide4You - Interest Selection</title>
+<style>
+    /* Root colors for your theme */
+    :root {
+        --bg-dark: #0D1B2A;
+        --card-dark: rgba(27, 38, 59, 0.85);
+        --accent-gradient: linear-gradient(90deg, #3B82F6, #9333EA, #EC4899);
+        --text-light: #FFFFFF;
+        --text-muted: #ADB5BD;
+        --hover-card: rgba(27, 38, 59, 1);
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-dark);
+        color: var(--text-light);
+    }
+
+    header {
+        text-align: center;
+        padding: 40px 20px 20px;
+    }
+
+    header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        background: var(--accent-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+    }
+
+    .grid-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 20px;
+        padding: 40px 20px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .interest-card {
+        background-color: var(--card-dark);
+        padding: 30px 20px;
+        border-radius: 15px;
+        text-align: center;
+        cursor: pointer;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        user-select: none;
+    }
+
+    .interest-card:hover {
+        transform: translateY(-8px);
+        background-color: var(--hover-card);
+    }
+
+    .interest-card input[type="checkbox"] {
+        display: none;
+    }
+
+    .interest-card label {
+        display: block;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+
+    .interest-card input[type="checkbox"]:checked + label {
+        background: var(--accent-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: bold;
+    }
+
+    .submit-btn {
+        display: block;
+        margin: 40px auto;
+        padding: 15px 50px;
+        font-size: 1.2rem;
+        background: var(--accent-gradient);
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        color: #fff;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .submit-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 20px rgba(236, 72, 153, 0.6);
+    }
+
+    @media(max-width: 500px){
+        header h1 {
+            font-size: 2rem;
+        }
+
+        .interest-card {
+            padding: 20px 10px;
+        }
+    }
+
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Choose Your Interests</h1>
+    <p>Select the areas that excite you the most. Multiple selections allowed.</p>
+</header>
+
+<form action="ai_recommendation.html" method="POST">
+    <div class="grid-container">
+        <!-- Technology -->
+        <div class="interest-card">
+            <input type="checkbox" id="programming" name="interests" value="Programming">
+            <label for="programming">Programming</label>
+        </div>
+        <div class="interest-card">
+            <input type="checkbox" id="ai" name="interests" value="AI">
+            <label for="ai">AI</label>
+        </div>
+        <div class="interest-card">
+            <input type="checkbox" id="robotics" name="interests" value="Robotics">
+            <label for="robotics">Robotics</label>
+        </div>
+        <div class="interest-card">
+            <input type="checkbox" id="webdev" name="interests" value="Web Development">
+            <label for="webdev">Web Development</label>
+        </div>
+
+        <!-- Arts & Media -->
+        <div class="interest-card">
+            <input type="checkbox" id="writing" name="interests" value="Writing">
+            <label for="writing">Writing</label>
+        </div>
+        <div class="interest-card">
+            <input type="checkbox" id="painting" name="interests" value="Painting">
+            <label for="painting">Painting</label>
+        </div>
+        <div class="interest-card">
+            <input type="checkbox" id="photography" name="interests" value="Photography">
+            <label for="photography">Photography</label>
+        </div>
+        <div class="interest-card">
+            <input type="checkbox" id="music" name="interests" value="Music">
+            <label for="music">Music</label>
+        </div>
+
+        <!-- Sports -->
+        <div class="interest-card">
+            <input type="checkbox" id="football" name="interests" value="Football">
+            <label for="football">Football</label>
+        </div>
+        <div class="interest-card">
+            <input type="checkbox" id="cricket" name="interests" value="Cricket">
+            <label for="cricket">Cricket</label>
+        </div>
+        <div class="interest-card">
+            <input type="checkbox" id="gym" name="interests" value="Gym">
+            <label for="gym">Gym</label>
+        </div>
+        <div class="interest-card">
+            <input type="checkbox" id="swimming" name="interests" value="Swimming">
+            <label for="swimming">Swimming</label>
+        </div>
+
+        <!-- Personal Skills -->
+        <div class="interest-card">
+            <input type="checkbox" id="teamwork" name="interests" value="Teamwork">
+            <label for="teamwork">Teamwork</label>
+        </div>
+        <div class="interest-card">
+            <input type="checkbox" id="leadership" name="interests" value="Leadership">
+            <label for="leadership">Leadership</label>
+        </div>
+        <div class="interest-card">
+            <input type="checkbox" id="creativity" name="interests" value="Creativity">
+            <label for="creativity">Creativity</label>
+        </div>
+        <div class="interest-card">
+            <input type="checkbox" id="problem-solving" name="interests" value="Problem-solving">
+            <label for="problem-solving">Problem-solving</label>
+        </div>
+    </div>
+
+    <button type="submit" class="submit-btn">Next</but

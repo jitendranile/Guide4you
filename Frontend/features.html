@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Features | GUIDE4YOU</title>
+
+<style>
+:root {
+    --bg-dark: #000B1E;
+    --bg-dark2: #0A1229;
+    --blue-primary: #0EA5E9;
+    --text-light: #E2E8F0;
+    --galaxy-grad: linear-gradient(135deg, #4B22D1, #00CFFF, #F72585);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:var(--bg-dark);
+    color:var(--text-light);
+}
+
+/* Header */
+header{
+    padding:30px 60px;
+    background:rgba(0,0,0,0.4);
+}
+header h2{
+    font-size:28px;
+    background:var(--galaxy-grad);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+/* Features Section */
+.features{
+    padding:80px 60px;
+    text-align:center;
+}
+.features h1{
+    font-size:42px;
+    color:white;
+    margin-bottom:15px;
+}
+.features p{
+    font-size:18px;
+    max-width:850px;
+    margin:0 auto 60px;
+    color:#cbd5e1;
+}
+
+/* Feature Cards */
+.cards{
+    display:flex;
+    gap:30px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+.card{
+    background:var(--bg-dark2);
+    width:320px;
+    padding:30px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,0.1);
+    transition:0.3s;
+}
+.card:hover{
+    transform:translateY(-6px);
+    border-color:var(--blue-primary);
+}
+.card h3{
+    font-size:22px;
+    margin-bottom:12px;
+    background:var(--galaxy-grad);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+.card p{
+    font-size:15px;
+    line-height:1.6;
+    color:#d1d5db;
+}
+
+/* Footer */
+footer{
+    margin-top:80px;
+    padding:20px;
+    text-align:center;
+    background:#010818;
+    color:#9ca3af;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<header>
+    <h2>GUIDE4YOU</h2>
+</header>
+
+<!-- Features Content -->
+<section class="features">
+    <h1>System Features</h1>
+    <p>
+        GUIDE4YOU is designed to guide students by providing clear and structured
+        information about career options, required skills, and future opportunities.
+        The current version focuses on informational guidance.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Career Guidance Information</h3>
+            <p>
+                Provides detailed information about various IT and Non-IT career paths
+                to help students understand available opportunities.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Skill Awareness</h3>
+            <p>
+                Explains the essential skills required for different careers so students
+                can plan their learning accordingly.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Student-Friendly Design</h3>
+            <p>
+                Simple and easy-to-understand interface suitable for students from
+                different educational backgrounds.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Career Roadmap Overview</h3>
+            <p>
+                Gives a high-level overview of career roadmaps including education,
+                skill development, and job roles.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Future Scope Ready</h3>
+            <p>
+                The system can be enhanced in the future with databases, forms,
+                and AI-based recommendations.
+            </p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2025 GUIDE4YOU | Informational Career Guidance System
+</footer>
+
+</body>
+</html>
+

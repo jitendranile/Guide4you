@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Path | GUIDE4YOU</title>
+
+<style>
+:root {
+    --bg-dark: #000B1E;
+    --bg-dark2: #0A1229;
+    --blue-primary: #0EA5E9;
+    --blue-light: #38BDF8;
+    --text-light: #E2E8F0;
+    --galaxy-grad: linear-gradient(135deg, #4B22D1, #00CFFF, #F72585);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:var(--bg-dark);
+    color:var(--text-light);
+}
+
+/* Navbar */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(10px);
+}
+nav h2{
+    font-size:28px;
+    background:var(--galaxy-grad);
+    -webkit-background-clip:text;
+    color:transparent;
+    animation: glow 2s infinite alternate;
+}
+@keyframes glow{
+    from{ text-shadow:0 0 5px #fff; }
+    to{ text-shadow:0 0 20px #0EA5E9; }
+}
+
+/* Header */
+.header{
+    height:60vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:0 40px;
+    background:
+        linear-gradient(rgba(0,11,30,0.8), rgba(0,11,30,0.8)),
+        url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee');
+    background-size:cover;
+    background-position:center;
+}
+.header h1{
+    font-size:50px;
+    color:white;
+    opacity:0;
+    animation: fadeInUp 1.5s forwards;
+}
+.header p{
+    margin-top:20px;
+    font-size:18px;
+    max-width:700px;
+    color:#cbd5e1;
+    opacity:0;
+    animation: fadeIn 1.8s forwards 0.5s;
+}
+
+/* Career Section */
+.careers{
+    padding:90px 60px;
+    text-align:center;
+}
+.careers h2{
+    font-size:42px;
+    margin-bottom:20px;
+    color:white;
+}
+.careers p{
+    max-width:850px;
+    margin:0 auto 60px;
+    font-size:18px;
+    color:#cbd5e1;
+}
+
+/* Cards */
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:30px;
+}
+
+.card{
+    width:320px;
+    height:380px;
+    position:relative;
+    border-radius:16px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.1);
+    opacity:0;
+    transform:translateY(20px);
+    animation: fadeInUp 1s forwards;
+}
+.card:nth-child(1){animation-delay:0.2s;}
+.card:nth-child(2){animation-delay:0.4s;}
+.card:nth-child(3){animation-delay:0.6s;}
+.card:nth-child(4){animation-delay:0.8s;}
+
+.card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-size:cover;
+    background-position:center;
+    transition:0.4s;
+}
+.card:hover::before{
+    transform:scale(1.1);
+}
+
+.card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.2));
+}
+
+.card-content{
+    position:absolute;
+    bottom:20px;
+    left:20px;
+    right:20px;
+    z-index:2;
+}
+.card-content h3{
+    font-size:22px;
+    margin-bottom:10px;
+    background:var(--galaxy-grad);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+.card-content p{
+    font-size:15px;
+    line-height:1.6;
+    color:#e5e7eb;
+}
+
+/* Background Images */
+.it::before{
+    background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475');
+}
+.data::before{
+    background-image:url('https://images.unsplash.com/photo-1555949963-aa79dcee981c');
+}
+.management::before{
+    background-image:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d');
+}
+.creative::before{
+    background-image:url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97');
+}
+
+/* Footer */
+footer{
+    margin-top:80px;
+    padding:20px;
+    text-align:center;
+    background:#010818;
+    color:#9ca3af;
+}
+
+/* Animations */
+@keyframes fadeInUp{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .header h1{font-size:34px;}
+    .careers{padding:60px 30px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+    <h2>GUIDE4YOU</h2>
+</nav>
+
+<!-- Header -->
+<section class="header">
+    <div>
+        <h1>Global Career Paths</h1>
+        <p>
+            Explore career paths that are relevant across the world.
+            These options are suitable for students from any country
+            and educational background.
+        </p>
+    </div>
+</section>
+
+<!-- Career Content -->
+<section class="careers">
+    <h2>Recommended Career Domains</h2>
+    <p>
+        The following career paths are globally recognized and in demand.
+        GUIDE4YOU provides an overview to help students understand
+        possible directions for their future.
+    </p>
+
+    <div class="cards">
+        <div class="card it">
+            <div class="card-content">
+                <h3>Technology & Software</h3>
+                <p>
+                    Careers in software development, cloud computing,
+                    cybersecurity, and IT services used worldwide.
+                </p>
+            </div>
+        </div>
+
+        <div class="card data">
+            <div class="card-content">
+                <h3>Data & Analytics</h3>
+                <p>
+                    Focuses on data analysis, artificial intelligence,
+                    and data-driven decision making across industries.
+                </p>
+            </div>
+        </div>
+
+        <div class="card management">
+            <div class="card-content">
+                <h3>Business & Management</h3>
+                <p>
+                    Global careers in management, entrepreneurship,
+                    marketing, finance, and leadership roles.
+                </p>
+            </div>
+        </div>
+
+        <div class="card creative">
+            <div class="card-content">
+                <h3>Creative & Innovation</h3>
+                <p>
+                    Careers in design, content creation, media,
+                    and creative technology worldwide.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2025 GUIDE4YOU | Global Career Guidance Platform
+</footer>
+
+</body>
+</html>

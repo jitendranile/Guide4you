@@ -1,11 +1,264 @@
-  <!DOCTYPE html>
-  <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-  </head>
-  <body>
-    
-  </body>
-  </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUIDE4YOU - Personal AI Career Coach</title>
+
+<style>
+:root {
+    --bg-dark: #000B1E;
+    --bg-dark2: #0A1229;
+    --blue-primary: #0EA5E9;
+    --blue-light: #38BDF8;
+    --text-light: #E2E8F0;
+    --galaxy-grad: linear-gradient(135deg, #4B22D1, #00CFFF, #F72585);
+}
+
+/* Global Reset */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+body{
+    background: var(--bg-dark);
+    color: var(--text-light);
+}
+
+/* Navbar */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+nav h2{
+    font-size:28px;
+    font-weight:600;
+    background: var(--galaxy-grad);
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: glow 2s infinite alternate;
+}
+@keyframes glow{
+    0%{text-shadow:0 0 5px #fff;}
+    100%{text-shadow:0 0 20px #0EA5E9;}
+}
+nav ul{
+    display:flex;
+    gap:30px;
+}
+nav ul li{
+    list-style:none;
+}
+nav ul li a{
+    color: var(--text-light);
+    font-size:16px;
+    text-decoration:none;
+    transition:0.3s;
+}
+nav ul li a:hover{
+    color: var(--blue-primary);
+    transform: scale(1.05);
+}
+
+/* Hero Section */
+.hero{
+    height: 90vh;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: 0 60px;
+    background:
+        linear-gradient(rgba(0, 11, 30, 0.85), rgba(0, 11, 30, 0.85)),
+        url('https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d');
+    background-size: cover;
+    background-position: center center;
+    transition: background-position 0.3s ease;
+}
+.hero-text{
+    max-width:50%;
+    opacity:0;
+    transform: translateY(20px);
+    animation: fadeInUp 1.5s forwards;
+}
+.hero-text h1{
+    font-size:60px;
+    line-height:1.2;
+    color:white;
+    /* Removed glow/floating animation for static text */
+}
+.hero-text span{
+    background: var(--galaxy-grad);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+.hero-text p{
+    margin-top:20px;
+    font-size:18px;
+    line-height:1.6;
+    animation: fadeIn 2s forwards 0.5s;
+}
+.hero-text button{
+    margin-top:30px;
+    padding:12px 28px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    background: var(--galaxy-grad);
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+    animation: pulse 2s infinite;
+}
+.hero-text button:hover{
+    transform:scale(1.05);
+}
+
+/* Feature Section */
+.features{
+    padding: 80px 60px;
+    text-align:center;
+}
+.features h2{
+    font-size:42px;
+    margin-bottom:20px;
+    color:white;
+    opacity:0;
+    animation: fadeInUp 1.5s forwards 0.5s;
+}
+.feature-boxes{
+    display:flex;
+    justify-content:space-around;
+    margin-top:40px;
+    gap:20px;
+}
+.box{
+    width:30%;
+    background: var(--bg-dark2);
+    padding:30px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.1);
+    transition:0.3s;
+    opacity:0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s forwards;
+}
+.box:nth-child(1){animation-delay:0.2s;}
+.box:nth-child(2){animation-delay:0.4s;}
+.box:nth-child(3){animation-delay:0.6s;}
+.box:hover{
+    border-color: var(--blue-light);
+    transform: translateY(-5px);
+}
+.box h3{
+    font-size:24px;
+    margin-bottom:10px;
+    background: var(--galaxy-grad);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+.box p{
+    font-size:16px;
+    color: #cfd8e3;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:20px;
+    margin-top:50px;
+    background:#010818;
+    color:#9ca3af;
+}
+
+/* Animations */
+@keyframes fadeInUp{
+    from{opacity:0; transform: translateY(20px);}
+    to{opacity:1; transform: translateY(0);}
+}
+@keyframes fadeIn{
+    from{opacity:0;} to{opacity:1;}
+}
+@keyframes pulse{
+    0%{transform:scale(1);}50%{transform:scale(1.05);}100%{transform:scale(1);}
+}
+
+/* Responsive */
+@media screen and (max-width: 1024px) {
+    .hero {padding:0 40px;}
+    .hero-text h1 {font-size:50px;}
+}
+@media screen and (max-width: 768px) {
+    .hero {flex-direction:column; text-align:center; padding:0 20px; height:70vh;}
+    .hero-text h1 {font-size:36px;}
+    .hero-text p {font-size:16px;}
+    .hero-text button {font-size:16px; padding:10px 24px;}
+    .feature-boxes{flex-direction:column; gap:30px;}
+    .box{width:80%;}
+}
+@media screen and (max-width:480px){
+    .hero {height:60vh;}
+    .hero-text h1 {font-size:28px;}
+    .hero-text p {font-size:14px;}
+    .hero-text button {font-size:14px; padding:8px 20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <h2>GUIDE4YOU</h2>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Career Path</a></li>
+        <li><a href="#">Login</a></li>
+    </ul>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>Your <span>Personal AI</span> Career Coach</h1>
+        <p>
+            Smart guidance, skill analysis & personalized career roadmap powered by AI.
+        </p>
+        <button>Get Started</button>
+    </div>
+</section>
+
+<!-- Feature Section -->
+<section class="features">
+    <h2>Our Smart Features</h2>
+    <div class="feature-boxes">
+        <div class="box">
+            <h3>AI Career Path</h3>
+            <p>We analyze your skills and suggest the most suitable IT & Non-IT career options.</p>
+        </div>
+        <div class="box">
+            <h3>Skill Assessment</h3>
+            <p>Find out what skills you need to upgrade for your dream job.</p>
+        </div>
+        <div class="box">
+            <h3>Resume + Profile Boost</h3>
+            <p>Create a powerful student profile using AI-powered suggestions.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    © 2025 GUIDE4YOU – Personal AI Career Coach | All Rights Reserved
+</footer>
+
+</body>
+</html>
