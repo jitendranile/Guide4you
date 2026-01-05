@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUIDE4YOU - Personal AI Career</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #0A0F2C no-repeat center center fixed;
+        background-size: cover;
+        color: #fff;
+    }
+
+    header {
+        text-align: center;
+        padding: 2rem 1rem;
+    }
+    header h1 {
+        font-size: 3rem;
+        background: linear-gradient(90deg, #4A00E0, #8A2BE2, #00CFFF);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.5rem;
+    }
+    header p {
+        font-size: 1.2rem;
+        color: #ccc;
+    }
+
+    /* Interest Selection */
+    .interest-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+        padding: 1rem;
+    }
+    .interest-card {
+        background: rgba(18,27,64,0.85);
+        border-radius: 15px;
+        width: 160px;
+        height: 120px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        padding: 0.5rem;
+        text-align: center;
+    }
+    .interest-card.selected {
+        border: 3px solid #8A2BE2;
+        transform: scale(1.08);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    }
+    .interest-card img {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 0.3rem;
+    }
+    .interest-card span {
+        font-size: 1rem;
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .next-btn {
+        margin: 2rem auto;
+        padding: 0.8rem 2rem;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 30px;
+        background: linear-gradient(90deg,#4A00E0,#8A2BE2,#00CFFF);
+        color: #fff;
+        cursor: pointer;
+        display: block;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .next-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+
+    /* Recommendation Cards */
+    .cards-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2rem;
+        padding: 2rem;
+        animation: fadeIn 1s ease-in;
+    }
+    .card {
+        background: rgba(18,27,64,0.9);
+        border-radius: 15px;
+        width: 300px;
+        transition: transform 0.3s, box-shadow 0.3s;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        padding: 1rem;
+    }
+    .card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+    .card-content h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        background: linear-gradient(90deg, #4A00E0,#8A2BE2,#00CFFF);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .card-content p {
+        font-size: 0.95rem;
+        margin: 0.5rem 0 0 0;
+        color: #ccc;
+    }
+    .card-content ul {
+        list-style: disc;
+        padding-left: 1.2rem;
+        margin: 0.5rem 0 0 0;
+        color: #ccc;
+    }
+    .card-content ul li {
+        margin-bottom: 0.3rem;
+    }
+
+    @keyframes fadeIn {
+        from {opacity:0;}
+        to {opacity:1;}
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Choose Your Interests & Career</h1>
+    <p>Select your interests below and get personalized career recommendations</p>
+</header>
+
+<div class="interest-container" id="interest-container">
+    <!-- Interest Cards will load here -->
+</div>
+
+<button class="next-btn" id="show-recommendations">Show Recommendations</button>
+
+<div class="cards-container" id="cards-container">
+    <!-- Recommendation Cards will load here -->
+</div>
+
+<script>
+// Interests with icons only
+const interests = [
+    {name:"Government Job", icon:"🏛️"},
+    {name:"Programming", icon:"💻"},
+    {name:"AI", icon:"🤖"},
+    {name:"Robotics", icon:"🦾"},
+    {name:"Web Development", icon:"🌐"},
+    {name:"Writing", icon:"✍️"},
+    {name:"Painting", icon:"🎨"},
+    {name:"Photography", icon:"📸"},
+    {name:"Music", icon:"🎵"},
+    {name:"Football", icon:"⚽"},
+    {name:"Cricket", icon:"🏏"},
+    {name:"Gym", icon:"🏋️"},
+    {name:"Swimming", icon:"🏊"},
+    {name:"Teamwork", icon:"🤝"},
+    {name:"Leadership", icon:"🎯"},
+    {name:"Creativity", icon:"💡"},
+    {name:"Problem-solving", icon:"🧩"}
+];
+
+// Map display name to careerData key
+const interestKeyMap = {
+    "Government Job": "GovernmentJob",
+    "Programming": "Programming",
+    "AI": "AI",
+    "Robotics": "Robotics",
+    "Web Development": "Web Development",
+    "Writing": "Writing",
+    "Painting": "Painting",
+    "Photography": "Photography",
+    "Music": "Music",
+    "Football": "Football",
+    "Cricket": "Cricket",
+    "Gym": "Gym",
+    "Swimming": "Swimming",
+    "Teamwork": "Teamwork",
+    "Leadership": "Leadership",
+    "Creativity": "Creativity",
+    "Problem-solving": "Problem-solving"
+};
+
+// Career Data
+const careerData = {
+  "GovernmentJob": {
+    title: "Government Officer / Public Servant",
+    desc: "Work in government departments or public sector organizations to implement policies, manage resources, and serve the public efficiently.",
+    education: ["Bachelor’s in Arts, Science, Commerce, or relevant field","Eligibility exams: UPSC, SSC, State PSCs, or other government exams"],
+    skills: ["Analytical skills & decision making","Administrative & organizational skills","Knowledge of government rules, regulations, and policies"]
+  },
+  "Programming": {
+      title: "Software Developer",
+      desc: "Design and develop software applications for web, mobile, and desktop.",
+      education: ["Bachelor’s in Computer Science, IT, or Software Engineering","Certifications: Java, Python, Full Stack Development"],
+      skills: ["Programming: Java, Python, C#","Web technologies: HTML, CSS, JS, React","Problem-solving & logical thinking"]
+  },
+  "AI": {
+      title: "AI/ML Engineer",
+      desc: "Develop AI and machine learning models for real-world solutions.",
+      education: ["Bachelor’s/Master’s in AI, Computer Science, or Data Science","Certifications: Python, TensorFlow, PyTorch"],
+      skills: ["Machine Learning & Deep Learning","Python & Data Analysis","Problem-solving & math skills"]
+  },
+  "Robotics": {
+      title: "Robotics Engineer",
+      desc: "Design, build, and maintain robots for industrial, medical, and consumer applications.",
+      education: ["Bachelor’s in Robotics, Mechatronics, or Mechanical Engineering","Certifications: Robotics Programming, AI integration"],
+      skills: ["Mechanical & Electrical Engineering basics","Programming & Automation","Problem-solving & creativity"]
+  },
+  "Web Development": {
+      title: "Frontend Developer",
+      desc: "Build interactive and responsive user interfaces for websites and web apps.",
+      education: ["Bachelor’s in Computer Science or IT","Certifications: HTML, CSS, JavaScript, React"],
+      skills: ["Web development frameworks","UI/UX basics","Problem-solving & design thinking"]
+  },
+  "Writing": {
+      title: "Content Writer",
+      desc: "Create engaging written content for blogs, websites, and marketing campaigns.",
+      education: ["Bachelor’s in English, Journalism, or Communication","Certifications: Content Writing, SEO basics"],
+      skills: ["Creative writing","Research & SEO knowledge","Communication & editing skills"]
+  },
+  "Painting": {
+      title: "Graphic Designer",
+      desc: "Create visual content for digital and print media using design software.",
+      education: ["Bachelor’s in Fine Arts or Graphic Design","Certifications: Adobe Photoshop, Illustrator"],
+      skills: ["Creativity & artistic skills","Design software proficiency","Visual storytelling"]
+  },
+  "Photography": {
+      title: "Photographer",
+      desc: "Capture and edit photographs for various purposes including media and events.",
+      education: ["Bachelor’s in Photography, Fine Arts","Certifications: Photography courses, Lightroom, Photoshop"],
+      skills: ["Camera handling & lighting","Editing & composition","Creativity & attention to detail"]
+  },
+  "Music": {
+      title: "Music Producer",
+      desc: "Create, compose, and produce music tracks for artists and media.",
+      education: ["Bachelor’s in Music or Sound Engineering","Certifications: DAW Software, Sound Production"],
+      skills: ["Music composition & theory","Sound editing & production","Creativity & teamwork"]
+  },
+  "Football": {
+      title: "Sports Coach",
+      desc: "Train and mentor athletes in sports like football or cricket.",
+      education: ["Bachelor’s in Physical Education or Sports Science","Certifications: Coaching certifications for specific sports"],
+      skills: ["Sports strategy & training methods","Team management & motivation"]
+  },
+  "Cricket": {
+      title: "Sports Coach",
+      desc: "Train and mentor athletes in sports like football or cricket.",
+      education: ["Bachelor’s in Physical Education or Sports Science","Certifications: Coaching certifications for specific sports"],
+      skills: ["Sports strategy & training methods","Team management & motivation"]
+  },
+  "Gym": {
+      title: "Fitness Trainer",
+      desc: "Guide individuals to improve their physical fitness and health.",
+      education: ["Bachelor’s in Physical Education or Fitness Training","Certifications: Personal Trainer Certification"],
+      skills: ["Strength training","Nutrition basics","Motivation & coaching"]
+  },
+  "Swimming": {
+      title: "Swimming Coach",
+      desc: "Train individuals in swimming techniques and water safety.",
+      education: ["Bachelor’s in Physical Education or Sports Science","Certifications: Swimming Instructor Certification"],
+      skills: ["Swimming techniques","Safety protocols","Motivation & training"]
+  },
+  "Teamwork": {
+      title: "Team Leader",
+      desc: "Lead and manage teams effectively in projects and work settings.",
+      education: ["Any Bachelor's or relevant experience","Leadership or Management Certifications"],
+      skills: ["Communication & collaboration","Conflict resolution","Decision making"]
+  },
+  "Leadership": {
+      title: "Manager / Leader",
+      desc: "Lead teams, make strategic decisions, and manage resources effectively.",
+      education: ["Any Bachelor's or MBA","Leadership Certifications"],
+      skills: ["Decision making","Strategic planning","Team motivation"]
+  },
+  "Creativity": {
+      title: "Creative Professional",
+      desc: "Engage in roles requiring innovative thinking and artistic solutions.",
+      education: ["Bachelor’s in relevant field","Creative courses or workshops"],
+      skills: ["Problem solving","Innovation","Design thinking"]
+  },
+  "Problem-solving": {
+      title: "Analyst / Consultant",
+      desc: "Analyze problems, provide solutions, and implement effective strategies.",
+      education: ["Bachelor’s in relevant field","Problem-solving workshops or certifications"],
+      skills: ["Analytical thinking","Critical reasoning","Decision making"]
+  }
+};
+
+// Generate Interest Cards
+const interestContainer = document.getElementById('interest-container');
+let selectedInterests = [];
+
+interests.forEach(interest => {
+    const div = document.createElement('div');
+    div.className = 'interest-card';
+    div.dataset.name = interest.name;
+    div.innerHTML = `<div style="font-size:2rem;margin-bottom:0.3rem">${interest.icon}</div><span>${interest.name}</span>`;
+    div.addEventListener('click', () => {
+        div.classList.toggle('selected');
+        const idx = selectedInterests.indexOf(interest.name);
+        if(idx > -1) selectedInterests.splice(idx,1);
+        else selectedInterests.push(interest.name);
+    });
+    interestContainer.appendChild(div);
+});
+
+// Show Recommendations
+document.getElementById('show-recommendations').addEventListener('click', () => {
+    const container = document.getElementById('cards-container');
+    container.innerHTML = '';
+    selectedInterests.forEach(interest => {
+        const key = interestKeyMap[interest];
+        if(careerData[key]){
+            const c = careerData[key];
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <div class="card-content">
+                    <h2>${c.title}</h2>
+                    <p>${c.desc}</p>
+                    <p><strong>Education Needed:</strong></p>
+                    <ul>${c.education.map(e=>`<li>${e}</li>`).join('')}</ul>
+                    <p><strong>Skills Required:</strong></p>
+                    <ul>${c.skills.map(s=>`<li>${s}</li>`).join('')}</ul>
+                </div>
+            `;
+            container.appendChild(card);
+        }
+    });
+});
+</script>
+
+</body>
+</html>

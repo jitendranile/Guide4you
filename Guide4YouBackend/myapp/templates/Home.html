@@ -93,7 +93,6 @@ nav ul li a:hover{
     font-size:60px;
     line-height:1.2;
     color:white;
-    /* Removed glow/floating animation for static text */
 }
 .hero-text span{
     background: var(--galaxy-grad);
@@ -150,6 +149,7 @@ nav ul li a:hover{
     opacity:0;
     transform: translateY(20px);
     animation: fadeInUp 1s forwards;
+    cursor:pointer;
 }
 .box:nth-child(1){animation-delay:0.2s;}
 .box:nth-child(2){animation-delay:0.4s;}
@@ -218,10 +218,11 @@ footer{
 <nav>
     <h2>GUIDE4YOU</h2>
     <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Features</a></li>
-        <li><a href="#">Career Path</a></li>
-        <li><a href="#">Login</a></li>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'features' %}">Features</a></li>
+        <li><a href="{% url 'career' %}">Career Path</a></li>
+        <li><a href="{% url 'login' %}">Login</a></li>
+        <li><a href="{% url 'register' %}">Register</a></li>
     </ul>
 </nav>
 
@@ -232,7 +233,7 @@ footer{
         <p>
             Smart guidance, skill analysis & personalized career roadmap powered by AI.
         </p>
-        <button>Get Started</button>
+        <button onclick="location.href='{% url 'login' %}'">Get Started</button>
     </div>
 </section>
 
@@ -240,15 +241,15 @@ footer{
 <section class="features">
     <h2>Our Smart Features</h2>
     <div class="feature-boxes">
-        <div class="box">
+        <div class="box" onclick="location.href='{% url 'features' %}'">
             <h3>AI Career Path</h3>
             <p>We analyze your skills and suggest the most suitable IT & Non-IT career options.</p>
         </div>
-        <div class="box">
+        <div class="box" onclick="location.href='{% url 'features' %}'">
             <h3>Skill Assessment</h3>
             <p>Find out what skills you need to upgrade for your dream job.</p>
         </div>
-        <div class="box">
+        <div class="box" onclick="location.href='{% url 'features' %}'">
             <h3>Resume + Profile Boost</h3>
             <p>Create a powerful student profile using AI-powered suggestions.</p>
         </div>
