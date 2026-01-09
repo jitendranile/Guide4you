@@ -28,7 +28,7 @@ def features(request):
 # -------------------------------
 # Career Path Page
 # -------------------------------
-def career_page(request):
+def career_path(request):
     return render(request, 'career_path.html')
 
 

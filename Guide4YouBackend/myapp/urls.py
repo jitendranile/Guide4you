@@ -6,6 +6,6 @@ urlpatterns = [
     path('features/', views.features, name='features'),      # Features page
     path('login/', views.login_user, name='login'),          # Login page
     path('register/', views.register_user, name='register'), # Registration page
-    path('career/', views.career_page, name='career'),  # <-- This is needed
+    path('career/', views.career_path, name='career'),
     path('recommendation/', views.recommendation_page, name='recommendation_page'), # Recommendation results
 ]
