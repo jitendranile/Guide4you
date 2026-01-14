@@ -6,7 +6,7 @@ class UserProfile(models.Model):
         ('female', 'Female'),
         ('other', 'Other'),
     ]
-
+  
     EDUCATION_CHOICES = [
         ('highschool', 'High School'),
         ('bachelor', 'Bachelor Degree'),
